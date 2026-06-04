@@ -1,0 +1,26 @@
+[tool.poetry]
+name = "consolens"
+version = "0.1.0"
+description = "Discover and report on devices attached to terminal/console server ports via Netmiko."
+authors = ["James Williams <james.williams@jtdub.com>"]
+license = "MIT"
+readme = "README.md"
+packages = [{ include = "consolens" }]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+netmiko = "^4.3"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+
+[tool.poetry.scripts]
+consolens = "consolens.cli:main"
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
